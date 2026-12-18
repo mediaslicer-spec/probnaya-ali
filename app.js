@@ -324,30 +324,34 @@
     let fireIntensity = 0;
     let particleFade = 1;
 
+    const isMobileView = w <= 680;
+    const arriveEndScale = isMobileView ? 1.06 : 1.18;
+    const wavePeakScale = isMobileView ? 1.13 : 1.30;
+
     if (t >= 0.26 && t < 1.85) {
-      // Фаза 1: Издалека по красивой дуге прилетают к центру экрана
+      // Фаза 1: Издалека по красивой дуге подлетают к нам ближе к экрану
       const u = easeOutCubic(clamp01((t - 0.26) / 1.59));
       rocketAlpha = clamp01((t - 0.26) / 0.28);
-      rx = lerp(-w * 0.1, w * 0.48, u);
-      ry = lerp(h * 0.72, h * 0.53, u) - Math.sin(u * Math.PI) * h * 0.065;
-      scale = lerp(0.11, 1.0, easeOutCubic(u));
+      rx = lerp(-w * 0.1, w * 0.49, u);
+      ry = lerp(h * 0.72, h * 0.52, u) - Math.sin(u * Math.PI) * h * 0.065;
+      scale = lerp(0.11, arriveEndScale, easeOutCubic(u));
       angleDeg = lerp(-15, -2.5, u);
       flameAlpha = rocketAlpha * 0.92;
-      flameScaleX = lerp(0.55, 0.78, u);
+      flameScaleX = lerp(0.55, 0.76, u);
       flameScaleY = 0.78;
       emitFire = true;
       fireIntensity = 0.45;
     } else if (t >= 1.85 && t < 3.3) {
-      // Фаза 2: Боком парят по центру и дружно машут нам руками!
+      // Фаза 2: Подлетают крупно и близко к экрану и дружно машут нам руками!
       isWaving = true;
       const u = clamp01((t - 1.85) / 1.45);
       rocketAlpha = 1;
-      rx = lerp(w * 0.48, w * 0.51, easeInOutCubic(u));
-      ry = h * 0.53 + Math.sin(u * Math.PI * 3.0) * 10;
-      scale = 1.0 + Math.sin(u * Math.PI) * 0.04;
+      rx = lerp(w * 0.49, w * 0.51, easeInOutCubic(u));
+      ry = h * 0.52 + Math.sin(u * Math.PI * 3.0) * 10;
+      scale = arriveEndScale + Math.sin(u * Math.PI) * (wavePeakScale - arriveEndScale);
       angleDeg = -2.5 + Math.sin(u * Math.PI * 3.0) * 3.0;
       flameAlpha = 0.88;
-      flameScaleX = 0.68;
+      flameScaleX = 0.66;
       flameScaleY = 0.74;
       emitFire = true;
       fireIntensity = 0.32;
@@ -359,8 +363,8 @@
 
       angleDeg = lerp(-2.5, -90, easeInOutCubic(turnU));
       rx = lerp(w * 0.51, w * 0.5, easeInOutCubic(turnU));
-      ry = lerp(h * 0.53, -h * 0.56, liftEase);
-      scale = lerp(1.01, 0.78, liftEase);
+      ry = lerp(h * 0.52, -h * 0.56, liftEase);
+      scale = lerp(arriveEndScale, 0.76, liftEase);
 
       const offscreenFade = 1 - clamp01((t - 4.78) / 0.28);
       rocketAlpha = offscreenFade;
@@ -639,7 +643,7 @@
     const arcHeight = Math.max(46, Math.abs(end.x - start.x) * 0.34);
     const ctrlY = Math.min(start.y, end.y) - arcHeight;
 
-    const duration = 560;
+    const duration = 400;
     const t0 = performance.now();
     if (starAnimRaf) cancelAnimationFrame(starAnimRaf);
 
@@ -711,7 +715,7 @@
       if (selectedIdx !== null) return;
       const next = (holderIdx + 1) % HEROES.length;
       flyStarTo(next, false);
-    }, 2600);
+    }, 1650);
   }
 
   heroBtns.forEach((btn, idx) => btn.addEventListener('click', () => selectHero(idx)));
