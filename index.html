@@ -32,9 +32,42 @@
       <canvas id="ali-starfield-canvas" class="ali-space-universe__stars"></canvas>
     </div>
 
-    <!-- КИНЕМАТОГРАФИЧНАЯ ЗАСТАВКА: НЕБО С ОБЛАКАМИ -> ПРИЛЁТ РАКЕТЫ С ГЕРОЯМИ -> МАШУТ -> ВЗЛЁТ ВЕРТИКАЛЬНО С ОГНЁМ -> ЗА ОГНЁМ ТЯНЕТСЯ КОСМОС -->
+    <!-- КИНЕМАТОГРАФИЧНАЯ ЗАСТАВКА (GPU-УСКОРЕННАЯ 60FPS): НЕБО -> ПРИЛЁТ РАКЕТЫ -> МАШУТ -> ВЗЛЁТ ВВЕРХ С ОГНЁМ -> ЗА ОГНЁМ ПЛАВНО ОТКРЫВАЕТСЯ КОСМОС -->
     <div id="ali-intro-overlay" class="ali-intro-overlay" aria-label="Вступительная космическая заставка">
+      <!-- Слой неба с облаками и верхним градиентом в космос: мягко уезжает вверх на GPU прямо за огнём ракеты -->
+      <div id="ali-intro-sky-curtain" class="ali-intro-sky-curtain" aria-hidden="true">
+        <div class="ali-intro-sky-curtain__art">
+          <img
+            src="./assets/scenes/sky-intro-desktop.jpg"
+            alt=""
+            class="ali-intro-sky-curtain__img"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <div class="ali-intro-sky-curtain__top-space"></div>
+          <div class="ali-intro-sky-curtain__top-stars"></div>
+        </div>
+      </div>
+
+      <!-- Лёгкий 1x-canvas ТОЛЬКО для огня и искр (пререндер-спрайты без shadowBlur, 60fps на телефоне) -->
       <canvas id="ali-intro-canvas" class="ali-intro-canvas"></canvas>
+
+      <!-- Ракета с 4 героями как отдельный GPU-слой (hardware transform, ноль лагов) -->
+      <div id="ali-rocket-rig" class="ali-rocket-rig" aria-hidden="true">
+        <div id="ali-rocket-flame" class="ali-rocket-flame">
+          <div class="ali-rocket-flame__halo"></div>
+          <div class="ali-rocket-flame__outer"></div>
+          <div class="ali-rocket-flame__core"></div>
+        </div>
+        <img
+          id="ali-rocket-img"
+          src="./assets/heroes/rocket-heroes.png"
+          alt=""
+          class="ali-rocket-img"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
 
       <div class="ali-intro-hud">
         <span class="ali-version-tag">пробная Али</span>
