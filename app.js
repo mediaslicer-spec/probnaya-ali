@@ -87,8 +87,8 @@
     const isMobile = window.innerWidth <= 680;
     return {
       mode: isMobile ? 'mobile' : 'desktop',
-      src: isMobile ? './assets/video/intro-mobile.mp4?v=flow4' : './assets/video/intro-desktop.mp4?v=flow4',
-      poster: isMobile ? './assets/video/intro-poster-mobile.jpg?v=flow4' : './assets/video/intro-poster-desktop.jpg?v=flow4',
+      src: isMobile ? './assets/video/intro-mobile.mp4?v=flow5' : './assets/video/intro-desktop.mp4?v=flow5',
+      poster: isMobile ? './assets/video/intro-poster-mobile.jpg?v=flow5' : './assets/video/intro-poster-desktop.jpg?v=flow5',
     };
   }
 
@@ -163,7 +163,7 @@
   introVideo.addEventListener('timeupdate', () => {
     if (introFinished) return;
     const dur = introVideo.duration;
-    if (Number.isFinite(dur) && dur > 1 && introVideo.currentTime >= dur - 0.85) {
+    if (Number.isFinite(dur) && dur > 1 && introVideo.currentTime >= dur - 0.68) {
       finishIntro(false);
     }
   });
