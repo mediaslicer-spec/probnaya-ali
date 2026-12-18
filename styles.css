@@ -72,15 +72,17 @@ body.ali-body.is-intro-playing {
   display: block;
 }
 
-/* ─── КИНЕМАТОГРАФИЧНАЯ ЗАСТАВКА (GPU-УСКОРЕННАЯ 60FPS, НОЛЬ ЛАГОВ НА ТЕЛЕФОНЕ) ─── */
+/* ─── МУЛЬТ-ЗАСТАВКА ИЗ GOOGLE FLOW (16:9 ДЕСКТОП + 9:16 ТЕЛЕФОН) ─── */
 .ali-intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 100;
   overflow: hidden;
-  background: transparent;
+  background: #0b1033;
+  opacity: 1;
   pointer-events: auto;
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ali-intro-overlay.is-fading {
@@ -92,202 +94,39 @@ body.ali-body.is-intro-playing {
   display: none;
 }
 
-/* Шторка неба с облаками + мягкий градиентный нижний край:
-   едет вверх на GPU (translate3d) прямо за огнём ракеты, плавно открывая реальный космос снизу */
-.ali-intro-sky-curtain {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 128%;
-  z-index: 1;
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    #000000 0%,
-    #000000 78.5%,
-    rgba(0, 0, 0, 0.68) 87%,
-    rgba(0, 0, 0, 0.22) 94%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    #000000 0%,
-    #000000 78.5%,
-    rgba(0, 0, 0, 0.68) 87%,
-    rgba(0, 0, 0, 0.22) 94%,
-    transparent 100%
-  );
-}
-
-.ali-intro-sky-curtain__art {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, #090d34 0%, #2468df 22%, #8ad0ff 56%, #f4f7ff 100%);
-}
-
-.ali-intro-sky-curtain__picture,
-.ali-intro-sky-curtain__img {
+.ali-intro-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 40%;
+  object-position: center center;
   display: block;
+  background: #0b1033;
 }
 
-.ali-intro-sky-curtain__top-stars {
+.ali-tap-play-btn {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 22%;
-  background-image:
-    radial-gradient(1.5px 1.5px at 8% 22%, #fff 95%, transparent),
-    radial-gradient(2px 2px at 18% 12%, #ffe885 95%, transparent),
-    radial-gradient(1.5px 1.5px at 29% 30%, #fff 95%, transparent),
-    radial-gradient(1.8px 1.8px at 42% 14%, #c4b5fd 95%, transparent),
-    radial-gradient(1.5px 1.5px at 56% 24%, #fff 95%, transparent),
-    radial-gradient(2px 2px at 68% 12%, #ffe885 95%, transparent),
-    radial-gradient(1.5px 1.5px at 80% 26%, #fff 95%, transparent),
-    radial-gradient(1.8px 1.8px at 91% 16%, #c4b5fd 95%, transparent);
-  opacity: 0.78;
-}
-
-.ali-intro-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-}
-
-/* GPU-слой ракеты + реактивного факела (жестко привязан к соплу, без задержек) */
-.ali-rocket-rig {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  width: min(50vw, 620px);
-  aspect-ratio: 1204 / 481;
-  transform-origin: center center;
-  will-change: transform, opacity;
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (max-width: 680px) {
-  .ali-rocket-rig {
-    width: 86vw;
-  }
-}
-
-.ali-rocket-img {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  user-select: none;
-}
-
-/* Отдельные GPU-слои рук 4 героев для живого плавного махания */
-.ali-hero-arm {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  user-select: none;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.ali-hero-arm--robbie  { transform-origin: 20.60% 45.32%; }
-.ali-hero-arm--spark-l { transform-origin: 36.05% 45.32%; }
-.ali-hero-arm--spark-r { transform-origin: 46.84% 44.07%; }
-.ali-hero-arm--astra   { transform-origin: 60.47% 31.39%; }
-.ali-hero-arm--quant   { transform-origin: 76.33% 31.81%; }
-
-/* Встроенный реактивный огонь из сопла (сопло находится слева: right: 88%, top: 64%) */
-.ali-rocket-flame {
-  position: absolute;
-  z-index: 1;
-  right: 87.5%;
-  top: 63.5%;
-  width: 64%;
-  height: 44%;
-  transform-origin: right center;
-  transform: translateY(-50%) scaleX(0.55) scaleY(0.75);
-  will-change: transform, opacity;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.ali-rocket-flame__halo {
-  position: absolute;
-  right: -12%;
+  left: 50%;
   top: 50%;
-  width: 72%;
-  height: 220%;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 72% 50%,
-    rgba(255, 232, 132, 0.72) 0%,
-    rgba(255, 138, 32, 0.36) 44%,
-    rgba(255, 86, 20, 0) 74%
-  );
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  background: rgba(12, 18, 56, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-family: var(--dm-font-display);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(4, 8, 32, 0.55);
 }
 
-.ali-rocket-flame__outer {
-  position: absolute;
-  inset: 0;
-  border-radius: 100% 35% 35% 100% / 50% 45% 45% 50%;
-  background: linear-gradient(
-    270deg,
-    rgba(255, 248, 210, 0.98) 0%,
-    rgba(255, 196, 46, 0.95) 28%,
-    rgba(255, 102, 24, 0.85) 66%,
-    rgba(230, 38, 28, 0) 100%
-  );
-  animation: aliFlameFlicker 110ms ease-in-out infinite alternate;
-}
-
-.ali-rocket-flame__core {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  width: 64%;
-  height: 52%;
-  transform: translateY(-50%);
-  border-radius: 100% 40% 40% 100% / 50% 50% 50% 50%;
-  background: linear-gradient(
-    270deg,
-    #ffffff 0%,
-    rgba(255, 244, 174, 0.98) 46%,
-    rgba(255, 174, 42, 0) 100%
-  );
-  animation: aliFlameCoreFlicker 85ms ease-in-out infinite alternate;
-}
-
-@keyframes aliFlameFlicker {
-  0% { transform: scaleX(0.94) scaleY(0.95); }
-  100% { transform: scaleX(1.07) scaleY(1.05); }
-}
-
-@keyframes aliFlameCoreFlicker {
-  0% { transform: translateY(-50%) scaleX(0.92) scaleY(0.94); }
-  100% { transform: translateY(-50%) scaleX(1.09) scaleY(1.06); }
+.ali-tap-play-btn[hidden] {
+  display: none;
 }
 
 .ali-intro-hud {
@@ -338,21 +177,12 @@ body.ali-body.is-intro-playing {
   transform: translateY(-1px);
 }
 
-/* ─── ОСНОВНАЯ ОБОЛОЧКА САЙТА ─── */
+/* ─── ОСНОВНАЯ ОБОЛОЧКА САЙТА (ВСЕГДА СТАБИЛЬНО ОТРИСОВАНА — ПЛАШКА НЕ МЕНЯЕТ ПРОЗРАЧНОСТЬ!) ─── */
 .ali-site-shell {
   position: relative;
   z-index: 5;
-  opacity: 0;
-  transform: translateY(18px) scale(0.99);
-  pointer-events: none;
-  transition:
-    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ali-site-shell.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: none;
   pointer-events: auto;
 }
 
@@ -373,25 +203,26 @@ body.ali-body.is-intro-playing {
   justify-content: center;
 }
 
+/* Стабильно полупрозрачная космическая плашка: одинаковая прозрачность изначально и всегда */
 .ali-cosmic-frame {
   position: relative;
   width: min(100%, 510px);
   min-height: min(94svh, 738px);
   border-radius: 34px;
-  border: 1.5px solid rgba(168, 192, 255, 0.36);
+  border: 1.5px solid rgba(178, 202, 255, 0.36);
   background: linear-gradient(
     180deg,
-    rgba(16, 22, 68, 0.64) 0%,
-    rgba(24, 30, 88, 0.52) 48%,
-    rgba(12, 18, 58, 0.72) 100%
+    rgba(14, 20, 62, 0.42) 0%,
+    rgba(22, 28, 84, 0.36) 50%,
+    rgba(12, 18, 56, 0.48) 100%
   );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow:
-    0 24px 68px rgba(4, 6, 30, 0.62),
-    0 0 42px rgba(114, 92, 255, 0.18),
+    0 24px 68px rgba(4, 6, 30, 0.52),
+    0 0 40px rgba(114, 92, 255, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 0 32px rgba(124, 152, 255, 0.12);
+    inset 0 0 28px rgba(124, 152, 255, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: space-between;

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1033" />
     <meta property="og:title" content="пробная Али — ДЕТЯМ МОЖНО!" />
-    <meta property="og:description" content="Тестовый вариант дизайна: космическая заставка с ракетой и 4 героями" />
+    <meta property="og:description" content="Космическая мульт-заставка с ракетой и 4 героями" />
     <meta property="og:image" content="https://mediaslicer-spec.github.io/probnaya-ali/assets/scenes/ref-rocket-sky.jpg" />
     <title>пробная Али — ДЕТЯМ МОЖНО!</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,49 +32,21 @@
       <canvas id="ali-starfield-canvas" class="ali-space-universe__stars"></canvas>
     </div>
 
-    <!-- КИНЕМАТОГРАФИЧНАЯ ЗАСТАВКА (GPU-УСКОРЕННАЯ 60FPS): НЕБО -> ПРИЛЁТ РАКЕТЫ -> МАШУТ -> ВЗЛЁТ ВВЕРХ С ОГНЁМ -> ЗА ОГНЁМ ПЛАВНО ОТКРЫВАЕТСЯ КОСМОС -->
-    <div id="ali-intro-overlay" class="ali-intro-overlay" aria-label="Вступительная космическая заставка">
-      <!-- Слой светлого неба с облаками, к верху переходящего в синий и космос: мягко уезжает вверх на GPU прямо за огнём ракеты -->
-      <div id="ali-intro-sky-curtain" class="ali-intro-sky-curtain" aria-hidden="true">
-        <div class="ali-intro-sky-curtain__art">
-          <picture class="ali-intro-sky-curtain__picture">
-            <source media="(max-width: 680px)" srcset="./assets/scenes/sky-intro-mobile.jpg" />
-            <img
-              src="./assets/scenes/sky-intro-desktop.jpg"
-              alt=""
-              class="ali-intro-sky-curtain__img"
-              decoding="async"
-              fetchpriority="high"
-            />
-          </picture>
-          <div class="ali-intro-sky-curtain__top-stars"></div>
-        </div>
-      </div>
+    <!-- МУЛЬТ-ЗАСТАВКА ИЗ GOOGLE FLOW (16:9 ДЕСКТОП + АДАПТИРОВАННАЯ 9:16 ВЕРСИЯ ДЛЯ ТЕЛЕФОНА) -->
+    <div id="ali-intro-overlay" class="ali-intro-overlay" aria-label="Вступительная космическая мульт-заставка">
+      <video
+        id="ali-intro-video"
+        class="ali-intro-video"
+        autoplay
+        muted
+        playsinline
+        webkit-playsinline
+        preload="auto"
+      ></video>
 
-      <!-- Лёгкий 1x-canvas ТОЛЬКО для огня и искр (пререндер-спрайты без shadowBlur, 60fps на телефоне) -->
-      <canvas id="ali-intro-canvas" class="ali-intro-canvas"></canvas>
-
-      <!-- Ракета с 4 героями и живыми машущими руками как единый GPU-слой -->
-      <div id="ali-rocket-rig" class="ali-rocket-rig" aria-hidden="true">
-        <div id="ali-rocket-flame" class="ali-rocket-flame">
-          <div class="ali-rocket-flame__halo"></div>
-          <div class="ali-rocket-flame__outer"></div>
-          <div class="ali-rocket-flame__core"></div>
-        </div>
-        <img
-          id="ali-rocket-img"
-          src="./assets/heroes/rocket-body.png"
-          alt=""
-          class="ali-rocket-img"
-          decoding="async"
-          fetchpriority="high"
-        />
-        <img id="ali-arm-robbie" src="./assets/heroes/arm-robbie.png" alt="" class="ali-hero-arm ali-hero-arm--robbie" decoding="async" />
-        <img id="ali-arm-spark-l" src="./assets/heroes/arm-spark-l.png" alt="" class="ali-hero-arm ali-hero-arm--spark-l" decoding="async" />
-        <img id="ali-arm-spark-r" src="./assets/heroes/arm-spark-r.png" alt="" class="ali-hero-arm ali-hero-arm--spark-r" decoding="async" />
-        <img id="ali-arm-astra" src="./assets/heroes/arm-astra.png" alt="" class="ali-hero-arm ali-hero-arm--astra" decoding="async" />
-        <img id="ali-arm-quant" src="./assets/heroes/arm-quant.png" alt="" class="ali-hero-arm ali-hero-arm--quant" decoding="async" />
-      </div>
+      <button id="ali-tap-play-btn" type="button" class="ali-tap-play-btn" hidden>
+        ▶ Смотреть заставку
+      </button>
 
       <div class="ali-intro-hud">
         <span class="ali-version-tag">пробная Али</span>
@@ -84,7 +56,7 @@
       </div>
     </div>
 
-    <!-- ОСНОВНОЙ ИНТЕРФЕЙС САЙТА НА КОСМИЧЕСКОМ ФОНЕ -->
+    <!-- ОСНОВНОЙ ИНТЕРФЕЙС САЙТА НА КОСМИЧЕСКОМ ФОНЕ (ПЛАШКА ВСЕГДА СТАБИЛЬНО ПОЛУПРОЗРАЧНАЯ, БЕЗ СКАЧКОВ) -->
     <div id="ali-site-shell" class="ali-site-shell">
       <div class="ali-floating-version" title="Отдельная тестовая версия дизайна — не затрагивает основной сайт">
         пробная Али
@@ -176,7 +148,6 @@
                   <div class="dm-genius-stage__space-tint" aria-hidden="true"></div>
                   <div id="ali-stage-glow" class="dm-genius-stage__glow" aria-hidden="true"></div>
 
-                  <!-- 4 героя -->
                   <button
                     type="button"
                     class="dm-sky-catch-hero"
@@ -233,7 +204,6 @@
                     </span>
                   </button>
 
-                  <!-- Космические светящиеся облака внизу сцены -->
                   <svg
                     class="dm-genius-stage__clouds"
                     viewBox="0 0 600 90"
@@ -252,7 +222,6 @@
                     />
                   </svg>
 
-                  <!-- Искры шлейфа и 3D волшебная звёздочка -->
                   <div id="ali-star-trail-layer" aria-hidden="true"></div>
                   <div id="ali-flying-star" class="dm-sky-flying-star" aria-hidden="true">
                     <img src="./assets/heroes/magic-star.webp" alt="" class="dm-sky-star-img" />
@@ -260,7 +229,6 @@
                   <div id="ali-star-burst" class="dm-sky-star-burst" aria-hidden="true"></div>
                 </div>
 
-                <!-- Подписи героев -->
                 <div class="dm-genius-names" role="group" aria-label="Имена героев">
                   <button type="button" class="dm-genius-name" data-hero-idx="0">Робби</button>
                   <button type="button" class="dm-genius-name" data-hero-idx="1">Спарк</button>
