@@ -485,14 +485,13 @@
     });
   };
 
+  // Ждём только быстрый декор неба и ракеты (макс 700мс), чтобы на телефоне заставка стартовала мгновенно!
   Promise.race([
     Promise.all([
       waitDecode(skyImg),
       waitDecode(rocketImg),
-      waitDecode(spaceImgEl),
-      ...Object.values(armEls).map(waitDecode),
     ]),
-    new Promise((r) => setTimeout(r, 1400)),
+    new Promise((r) => setTimeout(r, 700)),
   ]).then(() => {
     startIntro();
   });
