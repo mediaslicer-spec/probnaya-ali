@@ -34,17 +34,19 @@
 
     <!-- КИНЕМАТОГРАФИЧНАЯ ЗАСТАВКА (GPU-УСКОРЕННАЯ 60FPS): НЕБО -> ПРИЛЁТ РАКЕТЫ -> МАШУТ -> ВЗЛЁТ ВВЕРХ С ОГНЁМ -> ЗА ОГНЁМ ПЛАВНО ОТКРЫВАЕТСЯ КОСМОС -->
     <div id="ali-intro-overlay" class="ali-intro-overlay" aria-label="Вступительная космическая заставка">
-      <!-- Слой неба с облаками и верхним градиентом в космос: мягко уезжает вверх на GPU прямо за огнём ракеты -->
+      <!-- Слой светлого неба с облаками, к верху переходящего в синий и космос: мягко уезжает вверх на GPU прямо за огнём ракеты -->
       <div id="ali-intro-sky-curtain" class="ali-intro-sky-curtain" aria-hidden="true">
         <div class="ali-intro-sky-curtain__art">
-          <img
-            src="./assets/scenes/sky-intro-desktop.jpg"
-            alt=""
-            class="ali-intro-sky-curtain__img"
-            decoding="async"
-            fetchpriority="high"
-          />
-          <div class="ali-intro-sky-curtain__top-space"></div>
+          <picture class="ali-intro-sky-curtain__picture">
+            <source media="(max-width: 680px)" srcset="./assets/scenes/sky-intro-mobile.jpg" />
+            <img
+              src="./assets/scenes/sky-intro-desktop.jpg"
+              alt=""
+              class="ali-intro-sky-curtain__img"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
           <div class="ali-intro-sky-curtain__top-stars"></div>
         </div>
       </div>
@@ -52,7 +54,7 @@
       <!-- Лёгкий 1x-canvas ТОЛЬКО для огня и искр (пререндер-спрайты без shadowBlur, 60fps на телефоне) -->
       <canvas id="ali-intro-canvas" class="ali-intro-canvas"></canvas>
 
-      <!-- Ракета с 4 героями как отдельный GPU-слой (hardware transform, ноль лагов) -->
+      <!-- Ракета с 4 героями и живыми машущими руками как единый GPU-слой -->
       <div id="ali-rocket-rig" class="ali-rocket-rig" aria-hidden="true">
         <div id="ali-rocket-flame" class="ali-rocket-flame">
           <div class="ali-rocket-flame__halo"></div>
@@ -61,12 +63,17 @@
         </div>
         <img
           id="ali-rocket-img"
-          src="./assets/heroes/rocket-heroes.png"
+          src="./assets/heroes/rocket-body.png"
           alt=""
           class="ali-rocket-img"
           decoding="async"
           fetchpriority="high"
         />
+        <img id="ali-arm-robbie" src="./assets/heroes/arm-robbie.png" alt="" class="ali-hero-arm ali-hero-arm--robbie" decoding="async" />
+        <img id="ali-arm-spark-l" src="./assets/heroes/arm-spark-l.png" alt="" class="ali-hero-arm ali-hero-arm--spark-l" decoding="async" />
+        <img id="ali-arm-spark-r" src="./assets/heroes/arm-spark-r.png" alt="" class="ali-hero-arm ali-hero-arm--spark-r" decoding="async" />
+        <img id="ali-arm-astra" src="./assets/heroes/arm-astra.png" alt="" class="ali-hero-arm ali-hero-arm--astra" decoding="async" />
+        <img id="ali-arm-quant" src="./assets/heroes/arm-quant.png" alt="" class="ali-hero-arm ali-hero-arm--quant" decoding="async" />
       </div>
 
       <div class="ali-intro-hud">

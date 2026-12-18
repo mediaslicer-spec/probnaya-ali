@@ -89,6 +89,13 @@
   const rocketRig = document.getElementById('ali-rocket-rig');
   const rocketFlame = document.getElementById('ali-rocket-flame');
   const rocketImg = document.getElementById('ali-rocket-img');
+  const armEls = {
+    robbie: document.getElementById('ali-arm-robbie'),
+    sparkL: document.getElementById('ali-arm-spark-l'),
+    sparkR: document.getElementById('ali-arm-spark-r'),
+    astra: document.getElementById('ali-arm-astra'),
+    quant: document.getElementById('ali-arm-quant'),
+  };
   const skyImg = document.querySelector('.ali-intro-sky-curtain__img');
   const introCanvas = document.getElementById('ali-intro-canvas');
   const introCtx = introCanvas.getContext('2d');
@@ -147,7 +154,7 @@
     }),
   };
 
-  const TOTAL_DURATION = 5.15;
+  const TOTAL_DURATION = 5.45;
   const MAX_PARTICLES = 56;
   let introStartTime = 0;
   let introRaf = 0;
@@ -330,25 +337,24 @@
       flameScaleY = 0.78;
       emitFire = true;
       fireIntensity = 0.45;
-    } else if (t >= 1.85 && t < 3.0) {
-      // Фаза 2: Боком парят по центру и машут нам
+    } else if (t >= 1.85 && t < 3.3) {
+      // Фаза 2: Боком парят по центру и дружно машут нам руками!
       isWaving = true;
-      const u = clamp01((t - 1.85) / 1.15);
+      const u = clamp01((t - 1.85) / 1.45);
       rocketAlpha = 1;
       rx = lerp(w * 0.48, w * 0.51, easeInOutCubic(u));
       ry = h * 0.53 + Math.sin(u * Math.PI * 3.0) * 10;
       scale = 1.0 + Math.sin(u * Math.PI) * 0.04;
-      angleDeg = -2.5 + Math.sin(u * Math.PI * 3.0) * 3.2;
+      angleDeg = -2.5 + Math.sin(u * Math.PI * 3.0) * 3.0;
       flameAlpha = 0.88;
       flameScaleX = 0.68;
       flameScaleY = 0.74;
       emitFire = true;
       fireIntensity = 0.32;
-    } else if (t >= 3.0) {
-      // Фаза 3: Быстрый разворот вертикально вверх -> СРАЗУ плавный, стремительный взлёт без зависаний!
-      const turnU = clamp01((t - 3.0) / 0.42);
-      const liftU = clamp01((t - 3.18) / 1.48); // 3.18s -> 4.66s: плавный непрерывный полёт наверх!
-      // Плавный старт (квадратичный + линейная тяга, БЕЗ мёртвой зоны easeInExpo!)
+    } else if (t >= 3.3) {
+      // Фаза 3: Быстрый разворот вертикально вверх -> плавный стремительный взлёт без зависаний!
+      const turnU = clamp01((t - 3.3) / 0.42);
+      const liftU = clamp01((t - 3.48) / 1.48); // 3.48s -> 4.96s
       const liftEase = liftU * 0.24 + liftU * liftU * 0.48 + easeInCubic(liftU) * 0.28;
 
       angleDeg = lerp(-2.5, -90, easeInOutCubic(turnU));
@@ -356,34 +362,28 @@
       ry = lerp(h * 0.53, -h * 0.56, liftEase);
       scale = lerp(1.01, 0.78, liftEase);
 
-      // Когда ракета уже улетела за верх экрана (t > 4.55) — огонь и ракета чисто гасятся
-      const offscreenFade = 1 - clamp01((t - 4.48) / 0.28);
+      const offscreenFade = 1 - clamp01((t - 4.78) / 0.28);
       rocketAlpha = offscreenFade;
       flameAlpha = offscreenFade;
-      particleFade = 1 - clamp01((t - 4.42) / 0.38);
+      particleFade = 1 - clamp01((t - 4.72) / 0.38);
 
-      // Мощный яркий факел на разгоне
       const boost = clamp01(turnU * 0.7 + liftU * 0.9);
       flameScaleX = lerp(0.85, 1.55, boost);
       flameScaleY = lerp(0.84, 1.12, boost);
 
-      emitFire = t < 4.52;
+      emitFire = t < 4.82;
       fireIntensity = lerp(0.65, 1.15, boost);
 
-      // Шторка неба поднимается ВВЕРХ прямо вслед за соплом и огнём ракеты!
-      // На 3.18s край шторки у нижнего края экрана (0), на 4.72s шторка полностью ушла вверх (-1.48 * h),
-      // плавно и бесшовно открывая реальный космический фон прямо за хвостом огня!
-      const curtainU = clamp01((t - 3.22) / 1.46);
+      const curtainU = clamp01((t - 3.52) / 1.46);
       const curtainEase = curtainU * 0.2 + easeInOutCubic(curtainU) * 0.8;
-      curtainOffsetY = lerp(0, -h * 1.48, curtainEase);
+      curtainOffsetY = lerp(0, -h * 1.34, curtainEase);
 
-      // Как только космос заполнил экран — мягко появляется интерфейс сайта
-      if (t >= 4.45) {
+      if (t >= 4.75) {
         siteShell.classList.add('is-visible');
       }
     }
 
-    // 1. Двигаем шторку неба на GPU (ноль перерисовок пикселей!)
+    // 1. Двигаем шторку светлого неба на GPU (ноль перерисовок пикселей!)
     skyCurtain.style.transform = `translate3d(0, ${curtainOffsetY.toFixed(1)}px, 0)`;
 
     // 2. Двигаем ракету и её реактивный факел на GPU
@@ -391,6 +391,31 @@
     rocketRig.style.transform = `translate3d(${(rx - rw * 0.5).toFixed(1)}px, ${(ry - rh * 0.5).toFixed(1)}px, 0) rotate(${angleDeg.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     rocketFlame.style.opacity = flameAlpha.toFixed(3);
     rocketFlame.style.transform = `translateY(-50%) scaleX(${flameScaleX.toFixed(3)}) scaleY(${flameScaleY.toFixed(3)})`;
+
+    // 2b. Живая GPU-анимация махания руками всех 4 героев (пик — когда подлетели к нам!)
+    let waveEnv = 0;
+    if (t >= 1.55 && t <= 3.55) {
+      const wu = clamp01((t - 1.55) / 2.0);
+      // Быстрый выход в махание, активная середина, мягкое затухание перед стартом
+      waveEnv = Math.sin(wu * Math.PI);
+      waveEnv = Math.pow(waveEnv, 0.55);
+    }
+    const wavePhase = (t - 1.55) * 14.5; // ~3.5 бодрых и плавных взмаха рукой
+    const idleFlutter = t >= 0.3 ? Math.sin(t * 5.2) * 3.2 : 0;
+
+    if (armEls.robbie) {
+      const aRob = Math.sin(wavePhase) * 20 * waveEnv + idleFlutter;
+      const aSpL = Math.sin(wavePhase * 1.08 + 0.55) * 17 * waveEnv - idleFlutter * 0.8;
+      const aSpR = -Math.sin(wavePhase * 1.08 + 0.55) * 18 * waveEnv + idleFlutter * 0.8;
+      const aAst = Math.sin(wavePhase * 0.94 + 1.15) * 15 * waveEnv + idleFlutter * 0.6;
+      const aQnt = Math.sin(wavePhase * 1.04 + 1.8) * 19 * waveEnv - idleFlutter * 0.9;
+
+      armEls.robbie.style.transform = `rotate(${aRob.toFixed(2)}deg)`;
+      armEls.sparkL.style.transform = `rotate(${aSpL.toFixed(2)}deg)`;
+      armEls.sparkR.style.transform = `rotate(${aSpR.toFixed(2)}deg)`;
+      armEls.astra.style.transform = `rotate(${aAst.toFixed(2)}deg)`;
+      armEls.quant.style.transform = `rotate(${aQnt.toFixed(2)}deg)`;
+    }
 
     // 3. Лёгкие спрайтовые частицы огня/искр строго из точки сопла
     const rad = (angleDeg * Math.PI) / 180;
@@ -457,8 +482,13 @@
   };
 
   Promise.race([
-    Promise.all([waitDecode(skyImg), waitDecode(rocketImg), waitDecode(spaceImgEl)]),
-    new Promise((r) => setTimeout(r, 1200)),
+    Promise.all([
+      waitDecode(skyImg),
+      waitDecode(rocketImg),
+      waitDecode(spaceImgEl),
+      ...Object.values(armEls).map(waitDecode),
+    ]),
+    new Promise((r) => setTimeout(r, 1400)),
   ]).then(() => {
     startIntro();
   });
